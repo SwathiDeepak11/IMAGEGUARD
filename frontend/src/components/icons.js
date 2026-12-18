@@ -1,0 +1,65 @@
+// Central icon registry. Every icon is looked up on the lucide-react namespace with fallbacks for renamed
+// icons, so a renamed or removed icon can never crash the interface (it degrades to a plain circle).
+import * as L from 'lucide-react';
+import { createElement } from 'react';
+
+const Fallback = (props) => createElement('svg', { width: props.size || 24, height: props.size || 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, className: props.className }, createElement('circle', { cx: 12, cy: 12, r: 9 }));
+const pick = (...candidates) => candidates.find(Boolean) || L.Circle || Fallback;
+
+
+export const Activity = pick(L.Activity);
+export const AlertTriangle = pick(L.AlertTriangle, L.TriangleAlert);
+export const ArrowRight = pick(L.ArrowRight);
+export const ArrowUpDown = pick(L.ArrowUpDown, L.ArrowDownUp);
+export const Binary = pick(L.Binary, L.Code);
+export const BookOpen = pick(L.BookOpen);
+export const Camera = pick(L.Camera);
+export const Check = pick(L.Check);
+export const CheckCircle2 = pick(L.CheckCircle2, L.CircleCheckBig, L.CircleCheck, L.CheckCircle);
+export const ChevronLeft = pick(L.ChevronLeft);
+export const ChevronRight = pick(L.ChevronRight);
+export const Circle = pick(L.Circle);
+export const Clock = pick(L.Clock);
+export const Columns2 = pick(L.Columns2, L.Columns, L.PanelLeft);
+export const Copy = pick(L.Copy);
+export const Cpu = pick(L.Cpu);
+export const Database = pick(L.Database);
+export const Download = pick(L.Download);
+export const Eraser = pick(L.Eraser, L.Delete);
+export const Eye = pick(L.Eye);
+export const FileImage = pick(L.FileImage, L.Image, L.FileText);
+export const FileText = pick(L.FileText);
+export const Fingerprint = pick(L.Fingerprint, L.Scan);
+export const Flame = pick(L.Flame, L.Zap);
+export const FlaskConical = pick(L.FlaskConical, L.FlaskRound, L.Beaker);
+export const Gauge = pick(L.Gauge, L.Activity);
+export const GraduationCap = pick(L.GraduationCap);
+export const History = pick(L.History, L.Clock);
+export const Image = pick(L.Image, L.ImageIcon, L.Images);
+export const Info = pick(L.Info);
+export const Layers = pick(L.Layers);
+export const LayoutDashboard = pick(L.LayoutDashboard, L.LayoutGrid);
+export const Loader2 = pick(L.Loader2, L.LoaderCircle, L.Loader);
+export const Menu = pick(L.Menu);
+export const Microscope = pick(L.Microscope, L.Search);
+export const Palette = pick(L.Palette);
+export const Play = pick(L.Play);
+export const RefreshCw = pick(L.RefreshCw);
+export const RotateCcw = pick(L.RotateCcw);
+export const ScanSearch = pick(L.ScanSearch, L.Scan, L.Search);
+export const Scissors = pick(L.Scissors);
+export const Search = pick(L.Search);
+export const Server = pick(L.Server);
+export const Settings = pick(L.Settings);
+export const ShieldCheck = pick(L.ShieldCheck);
+export const Sparkles = pick(L.Sparkles, L.Star);
+export const SplitSquareHorizontal = pick(L.SplitSquareHorizontal, L.SquareSplitHorizontal, L.SlidersHorizontal);
+export const Square = pick(L.Square);
+export const Trash2 = pick(L.Trash2);
+export const Upload = pick(L.Upload);
+export const UploadCloud = pick(L.UploadCloud, L.CloudUpload, L.Upload);
+export const X = pick(L.X);
+export const Zap = pick(L.Zap);
+export const ZoomIn = pick(L.ZoomIn);
+export const ZoomOut = pick(L.ZoomOut);
+export const Compass = pick(L.Compass, L.Map);

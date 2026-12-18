@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Runtime data (created automatically)
+backend/imageguard.db
+backend/imageguard.db-wal
+backend/imageguard.db-shm
+backend/uploads/*
+backend/results/*
+backend/reports/*
+backend/demo/*
+!backend/uploads/.gitkeep
+!backend/results/.gitkeep
+!backend/reports/.gitkeep
+!backend/demo/.gitkeep
+
+# Editors / OS
+.vscode/settings.json
+.DS_Store
+Thumbs.db

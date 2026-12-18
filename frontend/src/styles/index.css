@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Themes (rgb channels so Tailwind opacity modifiers keep working)   */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme='midnight'] {
+  --c-base: 7 11 22;
+  --c-surface: 13 20 38;
+  --c-raised: 21 31 56;
+  --c-line: 40 55 90;
+  --c-ink: 226 232 245;
+  --c-mute: 136 151 183;
+  --a1: 34 211 238;
+  --a2: 47 107 255;
+  --a3: 139 92 246;
+}
+[data-theme='charcoal'] {
+  --c-base: 11 12 15;
+  --c-surface: 19 21 26;
+  --c-raised: 29 32 40;
+  --c-line: 54 58 70;
+  --c-ink: 234 236 242;
+  --c-mute: 142 148 162;
+  --a1: 45 212 191;
+  --a2: 59 130 246;
+  --a3: 168 85 247;
+}
+[data-theme='violet'] {
+  --c-base: 10 7 24;
+  --c-surface: 18 13 40;
+  --c-raised: 29 21 62;
+  --c-line: 62 48 110;
+  --c-ink: 232 228 248;
+  --c-mute: 150 140 190;
+  --a1: 232 121 249;
+  --a2: 139 92 246;
+  --a3: 34 211 238;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(1100px 560px at 88% -8%, rgb(var(--a2) / 0.2), transparent 62%),
+    radial-gradient(800px 480px at -8% 6%, rgb(var(--a3) / 0.16), transparent 58%),
+    radial-gradient(700px 420px at 50% 112%, rgb(var(--a1) / 0.1), transparent 60%);
+  background-attachment: fixed;
+}
+::selection {
+  background: rgb(var(--a2) / 0.45);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-line)) transparent;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-line/60 bg-surface/70 shadow-panel backdrop-blur-xl;
+  }
+  .glass-raised {
+    @apply rounded-xl border border-line/60 bg-raised/60 backdrop-blur-md;
+  }
+  .btn,
+  .btn-primary,
+  .btn-cyan,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply text-white shadow-glow hover:brightness-110 active:scale-[0.98];
+    background-image: linear-gradient(120deg, rgb(var(--a2)), rgb(var(--a3)));
+  }
+  .btn-cyan {
+    @apply text-slate-950 hover:brightness-110 active:scale-[0.98];
+    background-image: linear-gradient(120deg, rgb(var(--a1)), rgb(var(--a2)));
+  }
+  .btn-ghost {
+    @apply border border-line/70 bg-raised/40 text-ink hover:border-cyan-300/40 hover:bg-raised/80;
+  }
+  .btn-danger {
+    @apply border border-rose-400/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line/70 bg-canvas/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-mute/70 focus:border-cyan-300/60 focus:outline-none focus:ring-2 focus:ring-cyan-300/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-mute;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium;
+  }
+  .grad-text {
+    background-image: linear-gradient(100deg, rgb(var(--a1)), rgb(var(--a2)) 45%, rgb(var(--a3)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(var(--c-line) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-line) / 0.35) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, rgb(var(--c-raised) / 0.5) 25%, rgb(var(--c-line) / 0.55) 50%, rgb(var(--c-raised) / 0.5) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+  .h-section {
+    @apply font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+  }
+  .range {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line/70 accent-cyan-300;
+  }
+}
