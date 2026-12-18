@@ -18,10 +18,8 @@ produces a downloadable PDF report.
    * Python **3.11 or 3.12** from <https://www.python.org/downloads/windows/> - tick **"Add python.exe to PATH"**
    * Node.js **LTS** from <https://nodejs.org/>
    * (optional) Visual Studio Code from <https://code.visualstudio.com/>
-2. **Extract** `IMAGEGUARD_AI_COMPLETE.zip` (right-click -> *Extract All...*) to a short path such as
-   `C:\Projects\imageguard-ai`. You should see `START_PROJECT.bat` directly inside the extracted folder.
-3. **Open the folder in VS Code**: *File -> Open Folder...* -> select `imageguard-ai`.
-4. **Run the launcher** - either double-click `START_PROJECT.bat` in File Explorer, or in the VS Code
+2. **Open the folder in VS Code**: *File -> Open Folder...* -> select `imageguard-ai`.
+3. **Run the launcher** - either double-click `START_PROJECT.bat` in File Explorer, or in the VS Code
    terminal (*Terminal -> New Terminal*):
    ```powershell
    .\START_PROJECT.bat
@@ -29,8 +27,8 @@ produces a downloadable PDF report.
    The script checks Python and Node, creates `.venv`, installs the Python and npm packages (first run:
    several minutes and an internet connection), creates the SQLite database, starts the backend
    (port **8000**) and the frontend (port **5173**), waits until both answer, and opens the browser.
-5. **Use the application at <http://localhost:5173>**
-6. **Stop it** with `STOP_PROJECT.bat` (or close the two console windows it opened).
+4. **Use the application at <http://localhost:5173>**
+5. **Stop it** with `STOP_PROJECT.bat` (or close the two console windows it opened).
 
 Every error is printed in the console - nothing is hidden. If a package cannot be installed, fix the cause
 (usually no internet / proxy) and run `START_PROJECT.bat` again; it resumes where it stopped.
